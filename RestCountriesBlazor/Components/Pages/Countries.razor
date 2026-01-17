@@ -1,0 +1,61 @@
+﻿@page "/countries"
+@inject IHttpClientFactory ClientFactory
+
+<PageTitle>Countries</PageTitle>
+
+<h1>Countries</h1>
+
+@if (countries == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Population</th>
+                <th>Capital</th>
+                <th>Region</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var country in countries)
+            {
+                <tr>
+                    <td>@country.name</td>
+                    <td>@country.population</td>
+                    <td>@country.capital</td>
+                    <td>@country.region</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private Country[]? countries;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var client = ClientFactory.CreateClient();
+            countries = await client.GetFromJsonAsync<Country[]>("https://localhost:7044/api/Countries?page=1&pageSize=300");
+        }
+        catch (Exception ex)
+        {
+            
+            throw;
+        }
+    }
+
+    private class Country
+    {
+        public string name { get; set; }
+        public int population { get; set; }
+        public string capital { get; set; }
+        public string region { get; set; }
+    }
+}

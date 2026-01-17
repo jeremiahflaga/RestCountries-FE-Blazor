@@ -2,6 +2,8 @@ using RestCountriesBlazor.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddHttpClient(); // for IHttpClientFactory
+
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
